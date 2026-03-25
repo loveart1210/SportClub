@@ -1,0 +1,248 @@
+<UserControl x:Class="SportClub.UI.Views.MemberPackageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ComboBox x:Name="MemberFilterComboBox"
+                      Grid.Column="0"
+                      DisplayMemberPath="Display"
+                      SelectedValuePath="MemberId"
+                      SelectionChanged="FilterChanged" />
+            <ComboBox x:Name="PackageFilterComboBox"
+                      Grid.Column="2"
+                      DisplayMemberPath="Display"
+                      SelectedValuePath="PackageId"
+                      SelectionChanged="FilterChanged" />
+            <ComboBox x:Name="StatusFilterComboBox"
+                      Grid.Column="4"
+                      SelectionChanged="FilterChanged">
+                <ComboBoxItem Content="Tất cả trạng thái" Tag="" IsSelected="True" />
+                <ComboBoxItem Content="Chờ kích hoạt" Tag="PendingActivation" />
+                <ComboBoxItem Content="Đang hiệu lực" Tag="Active" />
+                <ComboBoxItem Content="Hoàn thành" Tag="Completed" />
+                <ComboBoxItem Content="Hết hạn" Tag="Expired" />
+                <ComboBoxItem Content="Đã hủy" Tag="Cancelled" />
+                <ComboBoxItem Content="Đã hoàn tiền" Tag="Refunded" />
+            </ComboBox>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="1"
+                CornerRadius="10">
+            <DataGrid x:Name="MemberPackagesGrid"
+                      AutoGenerateColumns="False"
+                      HeadersVisibility="Column"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      GridLinesVisibility="All"
+                      HorizontalGridLinesBrush="{DynamicResource Brush.Border}"
+                      VerticalGridLinesBrush="{DynamicResource Brush.Border}"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserResizeRows="False"
+                      CanUserSortColumns="False"
+                      SelectionUnit="FullRow"
+                      SelectionMode="Single"
+                      SelectionChanged="MemberPackagesGrid_SelectionChanged">
+                <DataGrid.Resources>
+                    <Style x:Key="CellTextStyle" TargetType="TextBlock">
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Margin" Value="5,0,0,0" />
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                        <Setter Property="VerticalContentAlignment" Value="Center" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                        <Setter Property="Height" Value="36" />
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Focusable" Value="False" />
+                        <Setter Property="MinHeight" Value="0" />
+                        <Setter Property="Height" Value="44" />
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#12000000" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="VerticalContentAlignment" Value="Center" />
+                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                        <Setter Property="Padding" Value="5,10,0,10" />
+                        <Setter Property="Height" Value="Auto" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Focusable" Value="False" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã gói TV" Binding="{Binding MemberPackageId}" Width="0.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Thành viên" Binding="{Binding MemberName}" Width="1.4*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Gói tập" Binding="{Binding PackageName}" Width="1.2*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Mã thanh toán" Binding="{Binding PaymentHistoryId}" Width="0.9*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Giá snapshot" Binding="{Binding PackagePriceSnapshotDisplay}" Width="1*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Hiệu lực từ" Binding="{Binding StartDate}" Width="1*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Hiệu lực đến" Binding="{Binding EndDate}" Width="1*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Tổng buổi" Binding="{Binding TotalSessions}" Width="0.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Đã dùng" Binding="{Binding UsedSessions}" Width="0.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Còn lại" Binding="{Binding RemainingSessions}" Width="0.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="1*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTemplateColumn Header="Hoạt động" Width="1*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="Xem thêm"
+                                           Cursor="Hand"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           MouseLeftButtonUp="ViewMemberPackageDetailButton_Click">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="#2563EB" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Underline" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border x:Name="MemberPackageDetailPopupOverlay"
+                Grid.RowSpan="2"
+                Background="#88000000"
+                Visibility="Collapsed"
+                Panel.ZIndex="10">
+            <Grid VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Width="760"
+                  MaxHeight="620">
+                <Border Background="{DynamicResource Brush.Surface}"
+                        BorderBrush="{DynamicResource Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="16">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock Text="Chi tiết gói tập thành viên"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,12" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Mã gói TV" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailMemberPackageIdTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Mã thanh toán" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailPaymentHistoryIdTextBox" IsReadOnly="True" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Thành viên" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailMemberNameTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Gói tập" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailPackageNameTextBox" IsReadOnly="True" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Giá snapshot" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailPackagePriceSnapshotTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Trạng thái" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailStatusTextBox" IsReadOnly="True" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Hiệu lực từ" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailStartDateTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="3" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Hiệu lực đến" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailEndDateTextBox" IsReadOnly="True" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Tổng buổi" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailTotalSessionsTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="4" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Đã dùng" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailUsedSessionsTextBox" IsReadOnly="True" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="5" Grid.ColumnSpan="2">
+                                    <TextBlock Text="Còn lại" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailRemainingSessionsTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        Margin="0,12,0,0">
+                                <Button Content="Đóng"
+                                        Width="120"
+                                        Cursor="Hand"
+                                        Click="CloseMemberPackageDetailButton_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

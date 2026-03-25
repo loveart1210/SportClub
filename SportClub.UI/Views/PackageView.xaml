@@ -1,0 +1,453 @@
+<UserControl x:Class="SportClub.UI.Views.PackageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0"
+              Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchTextBox"
+                     Grid.Column="0"
+                     Tag="Tìm theo tên gói"
+                     Padding="8,8,0,8"
+                     TextChanged="SearchTextBox_TextChanged" />
+            <CheckBox x:Name="OnlyOnSaleCheckBox"
+                      Grid.Column="2"
+                      Content="Chỉ hiển thị gói đang bán"
+                      Foreground="{DynamicResource Brush.TextMuted}"
+                      VerticalAlignment="Center"
+                      Checked="Filter_Changed"
+                      Unchecked="Filter_Changed" />
+            <ComboBox x:Name="PtFilterComboBox"
+                      Grid.Column="4"
+                      VerticalAlignment="Center"
+                      DisplayMemberPath="Display"
+                      SelectionChanged="PtFilterComboBox_SelectionChanged" />
+            <Button x:Name="OpenCreatePackageButton"
+                    Grid.Column="6"
+                    Content="+ Thêm gói"
+                    Style="{StaticResource Style.Button.Success}"
+                    Foreground="{DynamicResource Brush.OnPrimary}"
+                    Cursor="Hand"
+                    HorizontalAlignment="Right"
+                    Click="OpenCreatePackageButton_Click" />
+        </Grid>
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="1"
+                CornerRadius="10">
+            <DataGrid x:Name="PackagesGrid"
+                      AutoGenerateColumns="False"
+                      HeadersVisibility="Column"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      GridLinesVisibility="All"
+                      HorizontalGridLinesBrush="{DynamicResource Brush.Border}"
+                      VerticalGridLinesBrush="{DynamicResource Brush.Border}"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserResizeRows="False"
+                      CanUserSortColumns="False"
+                      SelectionUnit="FullRow"
+                      SelectionMode="Single"
+                      SelectionChanged="PackagesGrid_SelectionChanged">
+                <DataGrid.Resources>
+                    <Style x:Key="CellTextStyle" TargetType="TextBlock">
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Margin" Value="5,0,0,0" />
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                        <Setter Property="VerticalContentAlignment" Value="Center" />
+                        <Setter Property="FontFamily" Value="Segoe UI" />
+                        <Setter Property="FontSize" Value="14" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                        <Setter Property="MinHeight" Value="36" />
+                        <Setter Property="Height" Value="Auto" />
+                        <Setter Property="Padding" Value="6,8" />
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Focusable" Value="False" />
+                        <Setter Property="MinHeight" Value="0" />
+                        <Setter Property="Height" Value="44" />
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#12000000" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="VerticalContentAlignment" Value="Center" />
+                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                        <Setter Property="Padding" Value="5,10,0,10" />
+                        <Setter Property="Height" Value="Auto" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Focusable" Value="False" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã gói" Binding="{Binding PackageId}" Width="0.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Tên gói" Binding="{Binding PackageName}" Width="1.65*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Loại gói" Binding="{Binding PackageType}" Width="1.2*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="PT phụ trách" Binding="{Binding PtName}" Width="1.1*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Header="Giá gói" Binding="{Binding PackagePriceDisplay}" Width="1.1*" ElementStyle="{StaticResource CellTextStyle}" />
+                    <DataGridTextColumn Binding="{Binding TrainingDaysDisplay}" Width="1.2*" MinWidth="140" ElementStyle="{StaticResource CellTextStyle}">
+                        <DataGridTextColumn.Header>
+                            <TextBlock Text="Số ngày tập"
+                                       FontFamily="Segoe UI"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Brush.Text}"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       MaxWidth="100" />
+                        </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTemplateColumn Width="0.74*" MinWidth="84">
+                        <DataGridTemplateColumn.Header>
+                            <TextBlock Text="Trạng thái"
+                                       FontFamily="Segoe UI"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Brush.Text}"
+                                       TextAlignment="Center"
+                                       HorizontalAlignment="Center" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Status}"
+                                           VerticalAlignment="Center"
+                                           Margin="5,0,0,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding StatusEnum}" Value="0">
+                                                    <Setter Property="Foreground" Value="#DC2626" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Width="0.7*" MinWidth="94">
+                        <DataGridTemplateColumn.Header>
+                            <TextBlock Text="Hoạt động"
+                                       FontFamily="Segoe UI"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Brush.Text}"
+                                       TextAlignment="Center"
+                                       HorizontalAlignment="Center" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="Xem thêm"
+                                           Cursor="Hand"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           MouseLeftButtonUp="ViewPackageDetailButton_Click">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="#2563EB" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Underline" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border x:Name="CreatePackagePopupOverlay"
+                Grid.RowSpan="2"
+                Background="#88000000"
+                Visibility="Collapsed"
+                Panel.ZIndex="10">
+            <Grid VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Width="760"
+                  MaxHeight="620">
+                <Border Background="{DynamicResource Brush.Surface}"
+                        BorderBrush="{DynamicResource Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="16">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock Text="Thêm gói tập"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,12" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Tên gói"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,2" />
+                                    <TextBox x:Name="CreatePackageNameTextBox"
+                                             Tag="Nhập tên gói" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Loại gói"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,2" />
+                                    <ComboBox x:Name="CreatePackageTypeComboBox"
+                                              SelectedIndex="0"
+                                              SelectionChanged="CreatePackageTypeComboBox_SelectionChanged">
+                                        <ComboBoxItem Content="Độc lập" Tag="Independent" />
+                                        <ComboBoxItem Content="Có PT phụ trách" Tag="WithAssignedPt" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Giá gói (VNĐ)"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,2" />
+                                    <TextBox x:Name="CreatePackagePriceTextBox"
+                                             Tag="VD: 100000" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Trạng thái"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,2" />
+                                    <ComboBox x:Name="CreateStatusComboBox"
+                                              SelectedIndex="0">
+                                        <ComboBoxItem Content="Đang bán" Tag="OnSale" />
+                                        <ComboBoxItem Content="Ngừng bán" Tag="Discontinued" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel x:Name="CreateTrainingDaysPanel"
+                                            Grid.Row="2"
+                                            Grid.Column="0"
+                                            Margin="0,0,8,0">
+                                    <TextBlock Text="Số ngày tập"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,2" />
+                                    <TextBox x:Name="CreateTrainingDaysTextBox"
+                                             Tag="VD: 5" />
+                                </StackPanel>
+                                <StackPanel x:Name="CreatePtPanel"
+                                            Grid.Row="2"
+                                            Grid.Column="1"
+                                            Margin="8,0,0,0">
+                                    <TextBlock Text="PT phụ trách"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,2" />
+                                    <ComboBox x:Name="CreatePtComboBox"
+                                              DisplayMemberPath="FullName" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        Margin="0,12,0,0">
+                                <Button Content="Hủy"
+                                        Width="120"
+                                        Cursor="Hand"
+                                        Margin="0,0,8,0"
+                                        Click="CancelCreatePackageButton_Click" />
+                                <Button Content="Lưu"
+                                        Width="120"
+                                        Style="{StaticResource Style.Button.Primary}"
+                                        Cursor="Hand"
+                                        Click="SaveCreatePackageButton_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border x:Name="PackageDetailPopupOverlay"
+                Grid.RowSpan="2"
+                Background="#88000000"
+                Visibility="Collapsed"
+                Panel.ZIndex="11">
+            <Grid VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Width="760"
+                  MaxHeight="620">
+                <Border Background="{DynamicResource Brush.Surface}"
+                        BorderBrush="{DynamicResource Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="16">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock Text="Chi tiết gói tập"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,12" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Mã gói" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailPackageIdTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Tên gói" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailPackageNameTextBox" Tag="Tên gói" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,12">
+                                    <TextBlock Text="Loại gói" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <ComboBox x:Name="DetailPackageTypeComboBox"
+                                              SelectionChanged="DetailPackageTypeComboBox_SelectionChanged">
+                                        <ComboBoxItem Content="Độc lập" Tag="Independent" />
+                                        <ComboBoxItem Content="Có PT phụ trách" Tag="WithAssignedPt" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Giá gói (VNĐ)" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailPackagePriceTextBox" />
+                                </StackPanel>
+
+                                <StackPanel x:Name="DetailTrainingDaysPanel"
+                                            Grid.Row="2"
+                                            Grid.Column="0"
+                                            Margin="0,0,8,12">
+                                    <TextBlock Text="Số ngày tập" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailTrainingDaysTextBox" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Trạng thái" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <ComboBox x:Name="DetailStatusComboBox">
+                                        <ComboBoxItem Content="Đang bán" Tag="OnSale" />
+                                        <ComboBoxItem Content="Ngừng bán" Tag="Discontinued" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel x:Name="DetailPtPanel"
+                                            Grid.Row="3"
+                                            Grid.Column="0"
+                                            Margin="0,0,8,12">
+                                    <TextBlock Text="PT phụ trách" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <ComboBox x:Name="DetailPtComboBox"
+                                              DisplayMemberPath="FullName" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="3" Grid.Column="1" Margin="8,0,0,12">
+                                    <TextBlock Text="Ngày tạo" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="DetailCreatedAtTextBox" IsReadOnly="True" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid x:Name="DetailViewModePanel"
+                                  Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="TogglePackageStatusButton"
+                                        Grid.Column="0"
+                                        Width="160"
+                                        Cursor="Hand"
+                                        Margin="0,0,8,0"
+                                        Click="TogglePackageStatusButton_Click" />
+                                <Button Grid.Column="2"
+                                        Content="Đóng"
+                                        Width="120"
+                                        Cursor="Hand"
+                                        Margin="0,0,8,0"
+                                        Click="ClosePackageDetailButton_Click" />
+                                <Button Grid.Column="3"
+                                        Content="Chỉnh sửa"
+                                        Width="140"
+                                        Style="{StaticResource Style.Button.Primary}"
+                                        Cursor="Hand"
+                                        Click="StartEditPackageButton_Click" />
+                            </Grid>
+
+                            <StackPanel x:Name="DetailEditModePanel"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        Margin="0,12,0,0"
+                                        Visibility="Collapsed">
+                                <Button Content="Hủy"
+                                        Width="120"
+                                        Cursor="Hand"
+                                        Margin="0,0,8,0"
+                                        Click="CancelEditPackageButton_Click" />
+                                <Button Content="Lưu"
+                                        Width="120"
+                                        Style="{StaticResource Style.Button.Primary}"
+                                        Cursor="Hand"
+                                        Click="SaveEditPackageButton_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

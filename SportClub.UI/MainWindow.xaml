@@ -1,0 +1,165 @@
+<Window x:Class="SportClub.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SportClub.UI"
+        mc:Ignorable="d"
+        Title="SportClub Management"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Width="1200"
+        Height="720"
+        MinWidth="1024"
+        MinHeight="600"
+        Background="{DynamicResource Brush.Bg}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Top bar -->
+        <Border Grid.ColumnSpan="2"
+                Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="0,0,0,1">
+            <DockPanel Margin="16,0">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="SportClub"
+                               Foreground="{DynamicResource Brush.Primary}"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,8,0" />
+                    <TextBlock Text="Management"
+                               Foreground="{DynamicResource Brush.Text}"
+                               FontSize="20"
+                               FontWeight="SemiBold" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            DockPanel.Dock="Right"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+                    <TextBlock x:Name="CurrentUserDisplayTextBlock"
+                               Foreground="{DynamicResource Brush.Text}"
+                               Margin="0,0,12,0"
+                               VerticalAlignment="Center" />
+                    <Button Content="Đăng xuất"
+                            Padding="12,4"
+                            Margin="0,0,0,0"
+                            Style="{StaticResource Style.Button.Danger}"
+                            Cursor="Hand"
+                            Click="OnLogoutClick" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Sidebar -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="0,1,1,0">
+            <StackPanel Margin="0,16">
+                <TextBlock Text="Điều hướng"
+                           Foreground="{DynamicResource Brush.TextMuted}"
+                           FontSize="12"
+                           Margin="16,0,16,8" />
+
+                <ListBox x:Name="NavigationList"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Foreground="{DynamicResource Brush.Text}"
+                         SelectedIndex="0">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="MinHeight" Value="{StaticResource Size.Sidebar.ItemHeight}" />
+                            <Setter Property="Padding" Value="16,12" />
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Grid Margin="8,2">
+                                            <Border x:Name="ItemBorder"
+                                                    Background="Transparent"
+                                                    CornerRadius="10" />
+                                            <Border x:Name="Indicator"
+                                                    Width="4"
+                                                    HorizontalAlignment="Left"
+                                                    CornerRadius="2"
+                                                    Background="Transparent"
+                                                    Margin="6,10" />
+                                            <ContentPresenter VerticalAlignment="Center"
+                                                              Margin="16,0,8,0" />
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource Brush.SecondaryHover}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource Brush.Selection}" />
+                                                <Setter TargetName="Indicator" Property="Background" Value="{DynamicResource Brush.Primary}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+
+                    <ListBoxItem Content="Member" />
+                    <ListBoxItem Content="PT" />
+                    <ListBoxItem Content="Gói tập" />
+                    <ListBoxItem Content="Gói tập thành viên" />
+                    <ListBoxItem Content="Chấm công" />
+                    <ListBoxItem Content="Lịch tập Member" />
+                    <ListBoxItem Content="Thanh toán" />
+                    <ListBoxItem Content="Lương PT" />
+                    <ListBoxItem Content="Tài khoản" />
+                    <ListBoxItem Content="Báo cáo" />
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Content area -->
+        <Border Grid.Row="1"
+                Grid.Column="1"
+                Background="{DynamicResource Brush.Bg}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="0,1,0,0"
+                Padding="24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Vertical">
+                    <TextBlock x:Name="PageTitleTextBlock"
+                               Text="Quản lý Member"
+                               Foreground="{DynamicResource Brush.Text}"
+                               FontSize="22"
+                               FontWeight="SemiBold" />
+                    <TextBlock x:Name="PageSubtitleTextBlock"
+                               Text="Thêm, tìm kiếm, chỉnh sửa và quản lý trạng thái thành viên."
+                               Foreground="{DynamicResource Brush.TextMuted}"
+                               Margin="0,4,0,16" />
+                </StackPanel>
+
+                <Border Grid.Row="1"
+                        Background="{DynamicResource Brush.Surface}"
+                        CornerRadius="12"
+                        Padding="0"
+                        BorderBrush="{DynamicResource Brush.Border}"
+                        BorderThickness="1">
+                    <ContentControl x:Name="MainContentHost"
+                                    Margin="20" />
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

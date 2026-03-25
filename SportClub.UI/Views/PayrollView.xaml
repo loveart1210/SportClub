@@ -1,0 +1,197 @@
+<UserControl x:Class="SportClub.UI.Views.PayrollView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="CellTextStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="5,0,0,0" />
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="36" />
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Height" Value="44" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#12000000" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="5,10,0,10" />
+            <Setter Property="Height" Value="Auto" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Margin="0,0,0,10"
+                Padding="12,10"
+                CornerRadius="8"
+                Background="#10000000"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="1">
+            <TextBlock x:Name="PayrollHelpTextBlock"
+                       TextWrapping="Wrap"
+                       FontSize="13"
+                       LineHeight="18"
+                       Opacity="0.92" />
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="Bộ lọc"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"
+                       Opacity="0.85" />
+            <WrapPanel Orientation="Horizontal">
+                <TextBlock Text="Tháng mốc"
+                           VerticalAlignment="Center"
+                           Margin="0,0,6,8" />
+                <TextBox x:Name="PayrollMonthTextBox"
+                         Width="120"
+                         Margin="0,0,12,8"
+                         ToolTip="Định dạng yyyy-MM — phải trùng tháng của lịch tập / thời điểm nhận hoa hồng (vd: 2026-03)." />
+                <TextBlock Text="Số tháng"
+                           VerticalAlignment="Center"
+                           Margin="0,0,6,8" />
+                <ComboBox x:Name="MonthsCountComboBox"
+                          Width="110"
+                          Margin="0,0,12,8"
+                          DisplayMemberPath="Label"
+                          SelectedValuePath="Value" />
+                <TextBlock Text="Tìm PT"
+                           VerticalAlignment="Center"
+                           Margin="0,0,6,8" />
+                <TextBox x:Name="SearchTextBox"
+                         Width="200"
+                         Margin="0,0,12,8"
+                         ToolTip="Tên hoặc số điện thoại PT" />
+                <ComboBox x:Name="ActivityFilterComboBox"
+                          Width="150"
+                          Margin="0,0,12,8"
+                          DisplayMemberPath="Label"
+                          SelectedValuePath="Value" />
+                <CheckBox x:Name="IncludeInactiveCheckBox"
+                          Margin="0,0,12,8"
+                          VerticalAlignment="Center"
+                          Content="Hiện PT ngừng hoạt động"
+                          IsChecked="False" />
+                <Button Content="Áp dụng bộ lọc"
+                        Margin="0,0,8,8"
+                        Padding="12,6"
+                        Style="{StaticResource Style.Button.Success}"
+                        Click="OnApplyFilterClick" />
+                <Button Content="Đồng bộ hoa hồng từ lịch tập"
+                        Margin="0,0,8,8"
+                        Padding="12,6"
+                        Style="{StaticResource Style.Button.Primary}"
+                        ToolTip="Tạo/cập nhật bản ghi hoa hồng cho gói đã thanh toán đã có lịch tập (nếu trước đó chưa ghi nhận)."
+                        Click="OnBackfillCommissionsClick" />
+                <Button Content="Làm mới"
+                        Margin="0,0,0,8"
+                        Padding="12,6"
+                        Style="{StaticResource Style.Button.Primary}"
+                        Click="OnRefreshClick" />
+            </WrapPanel>
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <UniformGrid Rows="1" Columns="5" Margin="0,0,0,12">
+                    <Border Margin="0,0,8,0" Padding="10" CornerRadius="8" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Tổng ngày công" Opacity="0.8" />
+                            <TextBlock x:Name="TotalWorkingDaysTextBlock" FontWeight="SemiBold" FontSize="16" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,8,0" Padding="10" CornerRadius="8" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Số gói hoa hồng" Opacity="0.8" />
+                            <TextBlock x:Name="TotalCommissionPackageTextBlock" FontWeight="SemiBold" FontSize="16" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,8,0" Padding="10" CornerRadius="8" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Tổng lương cứng" Opacity="0.8" />
+                            <TextBlock x:Name="TotalBaseSalaryTextBlock" FontWeight="SemiBold" FontSize="16" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,8,0" Padding="10" CornerRadius="8" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Tổng hoa hồng" Opacity="0.8" />
+                            <TextBlock x:Name="TotalCommissionTextBlock" FontWeight="SemiBold" FontSize="16" />
+                        </StackPanel>
+                    </Border>
+                    <Border Padding="10" CornerRadius="8" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Tổng lương" Opacity="0.8" />
+                            <TextBlock x:Name="TotalSalaryTextBlock" FontWeight="Bold" FontSize="16" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <DataGrid Grid.Row="1"
+                          x:Name="PayrollGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          Background="Transparent" BorderThickness="0" GridLinesVisibility="All"
+                          HorizontalGridLinesBrush="{DynamicResource Brush.Border}" VerticalGridLinesBrush="{DynamicResource Brush.Border}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Mã PT" Binding="{Binding PtId}" Width="0.65*" />
+                        <DataGridTextColumn Header="Tên PT" Binding="{Binding PtName}" Width="1.25*" />
+                        <DataGridTextColumn Header="Lương/ngày áp dụng" Binding="{Binding DailyBaseRateHintText}" Width="1.15*" />
+                        <DataGridTextColumn Header="Ngày công" Binding="{Binding TotalWorkingDays}" Width="0.75*" />
+                        <DataGridTextColumn Header="Số gói HH" Binding="{Binding TotalCommissionPaidPackageCount}" Width="0.85*" />
+                        <DataGridTextColumn Header="Lương cứng" Binding="{Binding TotalBaseSalaryAmountText}" Width="1*" />
+                        <DataGridTextColumn Header="Hoa hồng" Binding="{Binding TotalCommissionAmountText}" Width="1*" />
+                        <DataGridTextColumn Header="Tổng lương" Binding="{Binding TotalSalaryAmountText}" Width="1*" />
+                        <DataGridTextColumn Header="Thời gian nhận HH" Binding="{Binding CommissionReceiptTimesText}" Width="1.6*" />
+                        <DataGridTextColumn Header="Trạng thái PT" Binding="{Binding PtStatusText}" Width="0.95*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

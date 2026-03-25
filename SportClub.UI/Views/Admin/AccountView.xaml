@@ -1,0 +1,454 @@
+<UserControl x:Class="SportClub.UI.Views.Admin.AccountView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="AccessDeniedTextBlock"
+                   Grid.Row="0"
+                   Visibility="Collapsed"
+                   Foreground="{DynamicResource Brush.Danger}"
+                   FontWeight="SemiBold"
+                   Text="Bạn không có quyền truy cập module này."
+                   Margin="0,0,0,12" />
+
+        <Grid x:Name="MainContentGrid"
+              Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0"
+                  Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="SearchTextBox"
+                         Grid.Column="0"
+                         Tag="Tìm theo username / SĐT"
+                         Padding="8,8,0,8"
+                         TextChanged="SearchTextBox_TextChanged" />
+                <CheckBox x:Name="OnlyActiveAccountsCheckBox"
+                          Grid.Column="2"
+                          Content="Chỉ hiển thị tài khoản đang hoạt động"
+                          Foreground="{DynamicResource Brush.TextMuted}"
+                          VerticalAlignment="Center"
+                          Checked="OnlyActiveAccountsCheckBox_Changed"
+                          Unchecked="OnlyActiveAccountsCheckBox_Changed" />
+                <Button Grid.Column="4"
+                        Content="+ Thêm tài khoản"
+                        Style="{StaticResource Style.Button.Success}"
+                        Foreground="{DynamicResource Brush.OnPrimary}"
+                        Cursor="Hand"
+                        HorizontalAlignment="Right"
+                        Click="OpenCreateAccountPopupButton_Click" />
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Background="{DynamicResource Brush.Surface}"
+                    BorderBrush="{DynamicResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <DataGrid x:Name="AccountsGrid"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          GridLinesVisibility="All"
+                          HorizontalGridLinesBrush="{DynamicResource Brush.Border}"
+                          VerticalGridLinesBrush="{DynamicResource Brush.Border}"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          CanUserResizeRows="False"
+                          CanUserSortColumns="False"
+                          SelectionUnit="FullRow"
+                          SelectionMode="Single"
+                          SelectionChanged="AccountsGrid_SelectionChanged">
+                    <DataGrid.Resources>
+                        <Style x:Key="CellTextStyle" TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="Margin" Value="5,0,0,0" />
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter Property="Height" Value="36" />
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                            <Setter Property="BorderThickness" Value="0" />
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="Focusable" Value="False" />
+                            <Setter Property="MinHeight" Value="0" />
+                            <Setter Property="Height" Value="44" />
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#12000000" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                            <Setter Property="Padding" Value="5,10,0,10" />
+                            <Setter Property="Height" Value="Auto" />
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="Focusable" Value="False" />
+                            <Setter Property="BorderThickness" Value="0" />
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Mã TK" Binding="{Binding AccountId}" Width="0.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                        <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="1.2*" ElementStyle="{StaticResource CellTextStyle}" />
+                        <DataGridTextColumn Header="Họ tên" Binding="{Binding FullName}" Width="1.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                        <DataGridTextColumn Header="Vai trò" Binding="{Binding Role}" Width="1*" ElementStyle="{StaticResource CellTextStyle}" />
+                        <DataGridTextColumn Header="Ngày sinh" Binding="{Binding DateOfBirth}" Width="1.1*" ElementStyle="{StaticResource CellTextStyle}" />
+                        <DataGridTextColumn Header="SĐT" Binding="{Binding PhoneNumber}" Width="1.2*" ElementStyle="{StaticResource CellTextStyle}" />
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.8*" ElementStyle="{StaticResource CellTextStyle}" />
+                        <DataGridTemplateColumn Header="Trạng thái" Width="1*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid HorizontalAlignment="Center"
+                                          VerticalAlignment="Center">
+                                        <TextBlock x:Name="ActiveText"
+                                                   Text="✔"
+                                                   FontSize="14"
+                                                   FontWeight="Bold"
+                                                   Foreground="LimeGreen"
+                                                   Visibility="Collapsed" />
+                                        <TextBlock x:Name="InactiveText"
+                                                   Text="✖"
+                                                   FontSize="14"
+                                                   FontWeight="Bold"
+                                                   Foreground="Red"
+                                                   Visibility="Collapsed" />
+                                    </Grid>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                            <Setter TargetName="ActiveText" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                            <Setter TargetName="InactiveText" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Hoạt động" Width="1*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="Xem thêm"
+                                               Cursor="Hand"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               MouseLeftButtonUp="ViewAccountDetailButton_Click">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#2563EB" />
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="TextDecorations" Value="Underline" />
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <Border x:Name="CreateAccountPopupOverlay"
+                    Grid.RowSpan="2"
+                    Background="#88000000"
+                    Visibility="Collapsed"
+                    Panel.ZIndex="10">
+                <Grid VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Width="760"
+                      MaxHeight="620">
+                    <Border Background="{DynamicResource Brush.Surface}"
+                            BorderBrush="{DynamicResource Brush.Border}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="16">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <TextBlock Text="Thêm tài khoản"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,12" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Username" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="CreateUsernameTextBox"
+                                                 Tag="Nhập username" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="Mật khẩu" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <PasswordBox x:Name="CreatePasswordBox" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Họ tên" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="CreateFullNameTextBox"
+                                                 Tag="Nhập họ tên" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="Vai trò" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <ComboBox x:Name="CreateRoleComboBox" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Ngày sinh" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="CreateDateOfBirthTextBox"
+                                                 Tag="dd-mm-yyyy"
+                                                 MaxLength="10"
+                                                 PreviewTextInput="DateTextBox_PreviewTextInput"
+                                                 TextChanged="DateTextBox_TextChanged" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="Số điện thoại" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="CreatePhoneNumberTextBox"
+                                                 Tag="Nhập số điện thoại" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Email" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="CreateEmailTextBox"
+                                                 Tag="example@email.com" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="3" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="CCCD" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="CreateCitizenIdTextBox"
+                                                 Tag="Nhập CCCD" />
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Margin="0,0,0,12">
+                                    <TextBlock Text="Địa chỉ" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                    <TextBox x:Name="CreateAddressTextBox"
+                                             Tag="Nhập địa chỉ" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Right"
+                                            Margin="0,12,0,0">
+                                    <Button Content="Hủy"
+                                            Width="120"
+                                            Cursor="Hand"
+                                            Margin="0,0,8,0"
+                                            Click="CancelCreateAccountPopupButton_Click" />
+                                    <Button Content="Lưu"
+                                            Width="120"
+                                            Style="{StaticResource Style.Button.Primary}"
+                                            Cursor="Hand"
+                                            Click="SaveCreateAccountButton_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border x:Name="AccountDetailPopupOverlay"
+                    Grid.RowSpan="2"
+                    Background="#88000000"
+                    Visibility="Collapsed"
+                    Panel.ZIndex="11">
+                <Grid VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Width="760"
+                      MaxHeight="680">
+                    <Border Background="{DynamicResource Brush.Surface}"
+                            BorderBrush="{DynamicResource Brush.Border}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="16">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <TextBlock Text="Chi tiết tài khoản"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,12" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Mã tài khoản" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailAccountIdTextBox" IsReadOnly="True" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="Username" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailUsernameTextBox"
+                                                 IsReadOnly="True"
+                                                 Tag="Username" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Họ tên" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailFullNameTextBox"
+                                                 IsReadOnly="True"
+                                                 Tag="Nhập họ tên" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="Vai trò" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <ComboBox x:Name="DetailRoleComboBox" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Ngày sinh" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailDateOfBirthTextBox"
+                                                 IsReadOnly="True"
+                                                 Tag="dd-mm-yyyy"
+                                                 MaxLength="10"
+                                                 PreviewTextInput="DateTextBox_PreviewTextInput"
+                                                 TextChanged="DateTextBox_TextChanged" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="Số điện thoại" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailPhoneNumberTextBox"
+                                                 IsReadOnly="True"
+                                                 Tag="Nhập số điện thoại" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,8,12">
+                                        <TextBlock Text="Email" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailEmailTextBox"
+                                                 IsReadOnly="True"
+                                                 Tag="example@email.com" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="3" Grid.Column="1" Margin="8,0,0,12">
+                                        <TextBlock Text="CCCD" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailCitizenIdTextBox"
+                                                 IsReadOnly="True"
+                                                 Tag="Nhập CCCD" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Margin="0,0,0,12">
+                                        <TextBlock Text="Địa chỉ" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailAddressTextBox"
+                                                 MinHeight="{StaticResource Size.Control.Height}"
+                                                 IsReadOnly="True"
+                                                 Tag="Nhập địa chỉ" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,0,0,0">
+                                        <TextBlock Text="Ngày tạo" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,2" />
+                                        <TextBox x:Name="DetailCreatedAtTextBox" IsReadOnly="True" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel x:Name="DetailPasswordPanel"
+                                            Margin="0,12,0,0"
+                                            Visibility="Collapsed">
+                                    <TextBlock Text="Mật khẩu mới (để trống nếu giữ nguyên)"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,2" />
+                                    <PasswordBox x:Name="DetailPasswordBox" />
+                                </StackPanel>
+
+                                <Grid x:Name="DetailViewModePanel"
+                                      Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="ToggleActiveAccountButton"
+                                            Grid.Column="0"
+                                            Width="140"
+                                            Cursor="Hand"
+                                            Margin="0,0,8,0"
+                                            Click="ToggleAccountActiveButton_Click" />
+                                    <Button Grid.Column="2"
+                                            Content="Đóng"
+                                            Width="120"
+                                            Cursor="Hand"
+                                            Margin="0,0,8,0"
+                                            Click="CloseAccountDetailPopupButton_Click" />
+                                    <Button Grid.Column="3"
+                                            Content="Chỉnh sửa"
+                                            Width="140"
+                                            Style="{StaticResource Style.Button.Primary}"
+                                            Cursor="Hand"
+                                            Click="StartEditAccountButton_Click" />
+                                </Grid>
+
+                                <StackPanel x:Name="DetailEditModePanel"
+                                            Orientation="Horizontal"
+                                            HorizontalAlignment="Right"
+                                            Margin="0,12,0,0"
+                                            Visibility="Collapsed">
+                                    <Button Content="Hủy"
+                                            Width="120"
+                                            Cursor="Hand"
+                                            Margin="0,0,8,0"
+                                            Click="CancelEditAccountButton_Click" />
+                                    <Button Content="Lưu"
+                                            Width="120"
+                                            Style="{StaticResource Style.Button.Primary}"
+                                            Cursor="Hand"
+                                            Click="SaveEditAccountButton_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
